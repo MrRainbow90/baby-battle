@@ -1,0 +1,32 @@
+{
+  "name": "baby-battle",
+  "version": "0.1.0",
+  "description": "3D multiplayer family arena game",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrRainbow90/baby-battle.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/MrRainbow90/baby-battle/issues"
+  },
+  "homepage": "https://github.com/MrRainbow90/baby-battle#readme",
+  "private": true,
+  "dependencies": {
+    "@babylonjs/core": "^9.39.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #172b3e;
+  font-family: Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+
+#hud, #fps {
+  position: fixed;
+  color: white;
+  background: rgba(15, 30, 45, 0.85);
+  border-radius: 10px;
+  padding: 10px 14px;
+  pointer-events: none;
+}
+
+#hud {
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#hud strong {
+  font-size: 20px;
+}
+
+#hud span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #b6d5f5;
+}
+
+#fps {
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  color: #a9f5a0;
+  font-size: 14px;
+}
+
+button {
+  border: 1px solid rgba(255,255,255,0.6);
+  color: white;
+  background: rgba(20,35,50,0.65);
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: bold;
+  touch-action: none;
+  cursor: pointer;
+}
+
+button.active {
+  background: rgba(45,130,240,0.9);
+}
+
+#jump {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+/* Virtueller Joystick */
+#joystick {
+  position: fixed;
+  left: max(24px, env(safe-area-inset-left));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.65);
+  background: rgba(20,35,50,0.35);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+#joystick-knob {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.8);
+  border: 2px solid rgba(255,255,255,0.9);
+  pointer-events: none;
+}
+
+#crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#crosshair::before,
+#crosshair::after {
+  content: "";
+  position: absolute;
+  background: white;
+  box-shadow: 0 0 2px black;
+}
+
+#crosshair::before {
+  width: 18px;
+  height: 2px;
+  top: 8px;
+}
+
+#crosshair::after {
+  width: 2px;
+  height: 18px;
+  left: 8px;
+}
+
+#settings-toggle {
+  position: fixed;
+  top: max(58px, calc(env(safe-area-inset-top) + 50px));
+  right: max(12px, env(safe-area-inset-right));
+  width: 42px;
+  height: 42px;
+  font-size: 24px;
+}
+
+#settings {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(280px, 85vw);
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(15,30,45,0.96);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 10;
+}
+
+#settings[hidden] {
+  display: none;
+}
+
+#settings button {
+  padding: 10px;
+  font-size: 14px;
+}
+
+#settings input {
+  width: 100%;
+}
